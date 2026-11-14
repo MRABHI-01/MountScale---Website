@@ -11,7 +11,7 @@
         category  → one of the CATEGORIES below (or add a new one there)
         date      → 'YYYY-MM-DD'
         author    → name + role
-        cover     → image path like 'blog/my-image.jpg'
+        cover     → image path like 'Blog/my-image.jpg'
                     (leave '' and a branded cover is drawn for you)
         featured  → true for the ONE post shown big at the top
         tags      → small keywords
@@ -50,7 +50,7 @@ window.MS_BLOG_POSTS = [
     category: 'AI & Voice',
     date: '2026-11-14',
     author: { name: 'MountScale Team', role: 'Product & Growth' },
-    cover: 'blog/ai-voice-assistants-sales-teams.jpg',
+    cover: 'Blog/ai-voice-assistants-sales-teams.jpg',
     featured: true,
     tags: ['AI voice assistant', 'Voice-controlled CRM', 'Sales automation', 'MountSAS'],
     content: `
@@ -164,7 +164,7 @@ window.MS_BLOG_POSTS = [
     category: 'Sales Automation',
     date: '2026-10-28',
     author: { name: 'MountScale Team', role: 'Product & Growth' },
-    cover: 'blog/why-leads-go-cold.jpg',
+    cover: 'Blog/why-leads-go-cold.jpg',
     featured: false,
     tags: ['Follow-ups', 'Lead management', 'MountSAS'],
     content: `
@@ -202,7 +202,7 @@ window.MS_BLOG_POSTS = [
     category: 'AI & Voice',
     date: '2026-10-20',
     author: { name: 'MountScale Team', role: 'Product & Growth' },
-    cover: 'blog/ai-voice-agent-for-sales-teams.jpg',
+    cover: 'Blog/ai-voice-agent-for-sales-teams.jpg',
     featured: false,
     tags: ['AI Voice Agent', 'Productivity'],
     content: `
@@ -236,7 +236,7 @@ window.MS_BLOG_POSTS = [
     category: 'Post-Sales',
     date: '2026-10-12',
     author: { name: 'MountScale Team', role: 'Customer Success' },
-    cover: 'blog/post-sales-playbook.jpg',
+    cover: 'Blog/post-sales-playbook.jpg',
     featured: false,
     tags: ['Onboarding', 'Retention', 'Upsell'],
     content: `
@@ -267,7 +267,7 @@ window.MS_BLOG_POSTS = [
     category: 'Sales Automation',
     date: '2026-10-04',
     author: { name: 'MountScale Team', role: 'Product & Growth' },
-    cover: 'blog/crm-hygiene-without-busywork.jpg',
+    cover: 'Blog/crm-hygiene-without-busywork.jpg',
     featured: false,
     tags: ['CRM', 'Data quality'],
     content: `
@@ -294,7 +294,7 @@ window.MS_BLOG_POSTS = [
     category: 'Industry Insights',
     date: '2026-09-26',
     author: { name: 'MountScale Team', role: 'Industry Research' },
-    cover: 'blog/agencies-manage-more-clients.jpg',
+    cover: 'Blog/agencies-manage-more-clients.jpg',
     featured: false,
     tags: ['Agencies', 'Client management'],
     content: `
@@ -321,7 +321,7 @@ window.MS_BLOG_POSTS = [
     category: 'Growth Tips',
     date: '2026-09-18',
     author: { name: 'MountScale Team', role: 'Product & Growth' },
-    cover: 'blog/signs-you-outgrew-spreadsheets.jpg',
+    cover: 'Blog/signs-you-outgrew-spreadsheets.jpg',
     featured: false,
     tags: ['Startups', 'Scaling'],
     content: `
