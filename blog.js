@@ -51,7 +51,7 @@
 
   const card = p => `
     <a class="blog-card bl-anim" href="${postUrl(p)}">
-      <div class="bl-cover">${cover(p)}<span class="bl-cat bc-cat-float">${esc(p.category)}</span></div>
+      <div class="bl-cover${p.cover ? ' has-img' : ''}">${cover(p)}<span class="bl-cat bc-cat-float">${esc(p.category)}</span></div>
       <div class="bc-body">
         <div class="bl-meta"><span>${fmtDate(p.date)}</span><span class="sep"></span><span>${readTime(p)} min read</span></div>
         <h3>${esc(p.title)}</h3>
@@ -116,7 +116,7 @@
         featuredEl.hidden = false;
         featuredEl.innerHTML = `
           <a class="blog-featured bl-anim" href="${postUrl(featured)}">
-            <div class="bl-cover">${cover(featured, 40)}</div>
+            <div class="bl-cover${featured.cover ? ' has-img' : ''}">${cover(featured, 40)}</div>
             <div class="bfe-body">
               <div class="bfe-top"><span class="bfe-flag">★ Featured</span><span class="bl-cat">${esc(featured.category)}</span></div>
               <h2>${esc(featured.title)}</h2>
@@ -189,8 +189,15 @@
       return;
     }
 
-    document.title = `${post.title} — MountScale Blog`;
-    const md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', post.excerpt);
+    document.title = post.seoTitle || `${post.title} — MountScale Blog`;
+    const setMeta = (name, value) => {
+      if (!value) return;
+      let m = document.querySelector(`meta[name="${name}"]`);
+      if (!m) { m = document.createElement('meta'); m.setAttribute('name', name); document.head.appendChild(m); }
+      m.setAttribute('content', value);
+    };
+    setMeta('description', post.metaDescription || post.excerpt);
+    setMeta('keywords', (post.keywords || []).join(', '));
 
     const shareUrl = encodeURIComponent(location.href);
     const shareTxt = encodeURIComponent(post.title);
@@ -204,7 +211,7 @@
           <a href="blog.html" class="post-back"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M11 19l-7-7 7-7"/></svg>All articles</a>
           <a class="bl-cat" href="blog.html?category=${encodeURIComponent(post.category)}">${esc(post.category)}</a>
           <h1>${esc(post.title)}</h1>
-          <p class="post-lead">${esc(post.excerpt)}</p>
+          <p class="post-lead">${esc(post.subtitle || post.excerpt)}</p>
           <div class="post-meta">
             ${author(post)}
             <div class="bl-meta"><span>${fmtDate(post.date)}</span><span class="sep"></span><span>${readTime(post)} min read</span></div>
@@ -212,7 +219,7 @@
         </div>
       </section>
 
-      <div class="post-cover-wrap"><div class="post-cover bl-cover">${cover(post, 44)}</div></div>
+      <div class="post-cover-wrap"><div class="post-cover bl-cover${post.cover ? ' has-img' : ''}">${cover(post, 44)}</div></div>
 
       <section class="post-body">
         <div class="post-layout">
